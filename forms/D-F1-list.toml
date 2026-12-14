@@ -1,0 +1,162 @@
+# forms description of the frontend "documents-list": all documents of the module document as a list; "New" creates one, a row opens the editor (D-F2).
+# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. Written 14.12.2026 (AI help: Claude Sonnet 5.5), modelled on fs-calendars/forms and fs-tasks/forms/list.toml.
+# Commands are the planned keys of the module document: document.create, document.trash. A key no module serves keeps its control locked ("coming").
+# UNVERIFIED against the real block catalog (not run yet): card in CHECKLIST.md. Host cards H1 (command with input) and H2 (row opens detail) decide how much works at first.
+schema = 4
+kind = "frontend"
+id = "documents-list"
+extends = "net.freesynergy.Writers"
+exec = "fs-forms-run"
+title = "documents-list-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "document@>=0.0.1, <0.1.0"
+
+[[source]]
+elem = "source:1"
+n = 1
+contract = "document@>=0.0.1, <0.1.0"
+type = "Document"
+scope = "all"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:1"
+kind = "menu"
+label = "menu-document"
+
+[[menu.entries]]
+elem = "menu:1.0"
+kind = "command"
+label = "menu-new"
+source = 1
+command = "document.create"
+key = "ctrl+n"
+
+[[menu]]
+elem = "menu:9"
+kind = "standard-help"
+
+[[page]]
+elem = "page:list"
+page = "list"
+frame = "workbench"
+navigation = "list-detail"
+
+[[page.place]]
+elem = "block:list/main"
+at = "main"
+block = "grid"
+source = 1
+
+[[page.place]]
+elem = "block:list/empty"
+at = "empty"
+block = "empty-state"
+title = "documents-empty-title"
+text = "documents-empty-text"
+
+[[page.place]]
+elem = "block:list/partial"
+at = "partial"
+block = "partial-notice"
+
+[[action]]
+elem = "action:activate-open"
+at = "block:list/main"
+trigger = "activate"
+source = 1
+command = "document.get"
+
+[[action]]
+elem = "action:menu-trash"
+at = "block:list/main"
+trigger = "menu"
+source = 1
+command = "document.trash"
+confirm = "confirm"
+
+[[view]]
+elem = "view:list"
+view = "list"
+
+[[view.order]]
+elem = "view-order:list/1"
+by = "field"
+name = "updated"
+descending = true
+
+[[message]]
+elem = "message:documents-list-title/de"
+key = "documents-list-title"
+lang = "de"
+text = "FreeSynergy Dokumente: Liste"
+
+[[message]]
+elem = "message:documents-list-title/en"
+key = "documents-list-title"
+lang = "en"
+text = "FreeSynergy Documents: list"
+
+[[message]]
+elem = "message:menu-document/de"
+key = "menu-document"
+lang = "de"
+text = "Dokument"
+
+[[message]]
+elem = "message:menu-document/en"
+key = "menu-document"
+lang = "en"
+text = "Document"
+
+[[message]]
+elem = "message:menu-new/de"
+key = "menu-new"
+lang = "de"
+text = "Neu"
+
+[[message]]
+elem = "message:menu-new/en"
+key = "menu-new"
+lang = "en"
+text = "New"
+
+[[message]]
+elem = "message:documents-empty-title/de"
+key = "documents-empty-title"
+lang = "de"
+text = "Keine Dokumente"
+
+[[message]]
+elem = "message:documents-empty-title/en"
+key = "documents-empty-title"
+lang = "en"
+text = "No documents"
+
+[[message]]
+elem = "message:documents-empty-text/de"
+key = "documents-empty-text"
+lang = "de"
+text = "Lege eines an mit Dokument, Neu."
+
+[[message]]
+elem = "message:documents-empty-text/en"
+key = "documents-empty-text"
+lang = "en"
+text = "Create one with Document, New."
+
+# Sample data for pictures and development (--sample-data): generic, never real entries, the same on every run.
+[sample]
+seed = 31
+anchor = { month = "2026-12", zone = "Europe/Berlin" }
+
+[[sample.set]]
+source = 1
+form = "rows@^1.0.0"
+type = "Document"

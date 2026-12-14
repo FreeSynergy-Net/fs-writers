@@ -1,0 +1,107 @@
+# forms description of the frontend "documents-edit": ONE document in the editor (block code-editor, form single-record@1.1.0: name, content, media-type, edit).
+# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. Written 14.12.2026 (AI help: Claude Sonnet 5.5), modelled on fs-kernel-forms forms/wiki/W-F3.
+# media-type is text/markdown (CommonMark) in the first slice. The command is the planned key document.edit (writes `content`). Block and form names UNVERIFIED against the catalog: card in CHECKLIST.md.
+schema = 4
+kind = "frontend"
+id = "documents-edit"
+extends = "net.freesynergy.Writers"
+exec = "fs-forms-run"
+title = "documents-edit-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "document@>=0.0.1, <0.1.0"
+
+[[source]]
+elem = "source:1"
+n = 1
+contract = "document@>=0.0.1, <0.1.0"
+type = "Document"
+scope = "urn:fs-sample:single-record@1.1.0:1"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:9"
+kind = "standard-help"
+
+[[page]]
+elem = "page:edit"
+page = "edit"
+frame = "workbench"
+navigation = "single"
+
+[[page.place]]
+elem = "block:edit/main"
+at = "main"
+block = "code-editor"
+source = 1
+set = { media-type = "text/markdown" }
+
+[[page.place]]
+elem = "block:edit/empty"
+at = "empty"
+block = "empty-state"
+title = "documents-edit-empty-title"
+text = "documents-edit-empty-text"
+
+[[action]]
+elem = "action:save"
+at = "block:edit/main"
+trigger = "save"
+source = 1
+command = "document.edit"
+
+[[view]]
+elem = "view:edit"
+view = "edit"
+
+[[message]]
+elem = "message:documents-edit-title/de"
+key = "documents-edit-title"
+lang = "de"
+text = "FreeSynergy Dokumente: ein Dokument"
+
+[[message]]
+elem = "message:documents-edit-title/en"
+key = "documents-edit-title"
+lang = "en"
+text = "FreeSynergy Documents: one document"
+
+[[message]]
+elem = "message:documents-edit-empty-title/de"
+key = "documents-edit-empty-title"
+lang = "de"
+text = "Kein Dokument gewählt"
+
+[[message]]
+elem = "message:documents-edit-empty-title/en"
+key = "documents-edit-empty-title"
+lang = "en"
+text = "No document chosen"
+
+[[message]]
+elem = "message:documents-edit-empty-text/de"
+key = "documents-edit-empty-text"
+lang = "de"
+text = "Wähle ein Dokument in der Liste."
+
+[[message]]
+elem = "message:documents-edit-empty-text/en"
+key = "documents-edit-empty-text"
+lang = "en"
+text = "Choose a document in the list."
+
+[sample]
+seed = 31
+anchor = { month = "2026-12", zone = "Europe/Berlin" }
+
+[[sample.set]]
+source = 1
+form = "single-record@^1.1.0"
+type = "Document"
+full = true
+fields = ["name", "content", "media-type"]

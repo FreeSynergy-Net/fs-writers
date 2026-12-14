@@ -1,0 +1,39 @@
+# Blueprint of fs-writers (schema 2). Data-only package (rule 12: a program holds descriptions only).
+# The document (CreativeWork -> Document -> Page, content as CommonMark) is owned by the module document (repo fs-module-document).
+# Slice D0 (14.12.2026): descriptions only, shows sample data until the module serves real documents.
+schema = 2
+
+[program]
+name = "writers"
+version = "0.0.1"
+skeleton = "0.1.0"
+capability = "documents"
+categories = ["Office", "TextEditor"]
+summary = { en = "Write documents", de = "Dokumente schreiben" }
+description = { en = "Keep documents as CommonMark text, list them and edit one in the editor.", de = "Dokumente als CommonMark-Text führen, auflisten und eines im Editor bearbeiten." }
+
+# Art 1: the module document owns the type Document (AS2 Document, base kind of fs-kernel-types MV-2).
+[[module]]
+name = "document"
+kind = "standard"
+version = "0.0.1"
+
+# The author is "me": the module person.
+[[module]]
+name = "person"
+kind = "standard"
+version = "0.1.0"
+
+[[type]]
+name = "Document"
+module = "document"
+
+[[frontend]]
+standard = "documents-list"
+layout = "forms/D-F1-list.toml"
+covers = "all"
+
+[[frontend]]
+standard = "documents-edit"
+layout = "forms/D-F2-document.toml"
+covers = "all"
