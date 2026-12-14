@@ -7,7 +7,7 @@ schema = 2
 name = "writers"
 version = "0.0.1"
 skeleton = "0.1.0"
-capability = "documents"
+capability = "document"
 categories = ["Office", "TextEditor"]
 summary = { en = "Write documents", de = "Dokumente schreiben" }
 description = { en = "Keep documents as CommonMark text, list them and edit one in the editor.", de = "Dokumente als CommonMark-Text führen, auflisten und eines im Editor bearbeiten." }
