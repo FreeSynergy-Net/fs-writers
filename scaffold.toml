@@ -12,6 +12,14 @@ categories = ["Office", "TextEditor"]
 summary = { en = "Write documents", de = "Dokumente schreiben" }
 description = { en = "Keep documents as CommonMark text, list them and edit one in the editor.", de = "Dokumente als CommonMark-Text führen, auflisten und eines im Editor bearbeiten." }
 
+# The own contract of the program: it has no own types, so it provides none of the fs-interfaces contracts (the catalog of fs-tool-release d8d00da2 knows only dependency.evaluate, dependency.cycle-check, people.persons).
+# The module document says in its catalog/commands.json (fs-module-document 001c227): contract "document", contract_version "0.1.0", form_source_level 1, commands document.list/get/create/edit; that is the contract the FORMS of this repo ask for (`requires` of forms/*.toml), not this block.
+# `id` is a fresh Cap'n Proto file id of this program (0x and 16 hex digits, top bit set), made on 15.12.2026; the version is of this block.
+[contract]
+version = "0.1"
+id = "0xa5fe9ef738853b44"
+provides = []
+
 # Art 1: the module document owns the type Document (AS2 Document, base kind of fs-kernel-types MV-2).
 [[module]]
 name = "document"

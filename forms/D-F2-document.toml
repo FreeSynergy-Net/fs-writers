@@ -1,6 +1,7 @@
 # forms description of the frontend "documents-edit": ONE document in the editor (block code-editor, form single-record@1.1.0: name, content, media-type, edit).
 # IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. Written 14.12.2026 (AI help: Claude Sonnet 5.5), modelled on fs-kernel-forms forms/wiki/W-F3.
-# media-type is text/markdown (CommonMark) in the first slice. The command is the planned key document.edit (writes `content`). Block and form names UNVERIFIED against the catalog: card in CHECKLIST.md.
+# media-type is text/markdown (CommonMark) in the first slice (the module field `media-type` says it; the place sets nothing). The command is document.edit (writes `content`; needs the revision the record was read at, the host carries it).
+# Checked 15.12.2026 against the block contract of fs-components 1aae9bea (contract 0.18.0): block `code-editor` takes the form single-record@^1.1.0 and declares NO command slot (accepts = []), so Save is a page trigger (`submit`, no `at`) as the layout check of fs-kernel-forms 0a5eb44 requires; the earlier `save` is no trigger word. Not run with the starter yet: card in CHECKLIST.md.
 schema = 4
 kind = "frontend"
 id = "documents-edit"
@@ -18,7 +19,7 @@ elem = "source:1"
 n = 1
 contract = "document@>=0.0.1, <0.1.0"
 type = "Document"
-scope = "urn:fs-sample:single-record@1.1.0:1"
+scope = "urn:fs-sample:single-record@1.3.0:1"
 
 [[menu]]
 elem = "menu:0"
@@ -39,7 +40,6 @@ elem = "block:edit/main"
 at = "main"
 block = "code-editor"
 source = 1
-set = { media-type = "text/markdown" }
 
 [[page.place]]
 elem = "block:edit/empty"
@@ -50,8 +50,7 @@ text = "documents-edit-empty-text"
 
 [[action]]
 elem = "action:save"
-at = "block:edit/main"
-trigger = "save"
+trigger = "submit"
 source = 1
 command = "document.edit"
 

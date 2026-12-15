@@ -1,7 +1,7 @@
 # forms description of the frontend "documents-list": all documents of the module document as a list; "New" creates one, a row opens the editor (D-F2).
 # IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. Written 14.12.2026 (AI help: Claude Sonnet 5.5), modelled on fs-calendars/forms and fs-tasks/forms/list.toml.
-# Commands are the planned keys of the module document: document.create, document.trash. A key no module serves keeps its control locked ("coming").
-# UNVERIFIED against the real block catalog (not run yet): card in CHECKLIST.md. Host cards H1 (command with input) and H2 (row opens detail) decide how much works at first.
+# Commands are the keys the module document serves (catalog/commands.json of fs-module-document 001c227): document.create, document.get; no delete or trash exists there yet (open in that repo), so none is bound here.
+# Checked 15.12.2026 against the block contract of fs-components 1aae9bea (contract 0.18.0): block `grid` takes the form rows@^1.0.0 and the command slots `activate` and `menu`; `empty-state` and `partial-notice` exist. Not run with the starter yet: card in CHECKLIST.md. Host cards H1 (command with input) and H2 (row opens detail) decide how much works at first.
 schema = 4
 kind = "frontend"
 id = "documents-list"
@@ -72,14 +72,6 @@ at = "block:list/main"
 trigger = "activate"
 source = 1
 command = "document.get"
-
-[[action]]
-elem = "action:menu-trash"
-at = "block:list/main"
-trigger = "menu"
-source = 1
-command = "document.trash"
-confirm = "confirm"
 
 [[view]]
 elem = "view:list"
