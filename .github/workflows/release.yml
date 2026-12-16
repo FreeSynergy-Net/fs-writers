@@ -1,4 +1,4 @@
-# Release of the data package fs-writers on a version tag (fs-release caller, pinned): ONE noarch RPM `fs-writers` (kind data, built from scaffold.toml).
+# Release of the data package fs-writers on a version tag (fs-tool-release caller, pinned): ONE noarch RPM `fs-writers` (kind data, built from scaffold.toml) and one Windows MSI.
 # No binary, no Cargo package: the program is data (forms/, styles/) plus the modules named in scaffold.toml.
 name: release
 on:
@@ -11,13 +11,13 @@ permissions:
   packages: write
 jobs:
   release:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@e701f1c18eb55c68d5448cda6a2c41e3fbd703da
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@cd628b65b6795c103480b3f87779d9fc53755f20
     with:
       kind: data
       name: fs-writers
       binaries: ""
       macos: false
-      windows-targets: ""
+      windows-targets: "x86_64"
     secrets:
       GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
       GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
