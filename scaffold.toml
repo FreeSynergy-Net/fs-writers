@@ -21,7 +21,7 @@ id = "0xa5fe9ef738853b44"
 provides = []
 
 [ci]
-release = "cd628b65b6795c103480b3f87779d9fc53755f20"
+release = "d987828f2cc4b0f264047ca77f720850b581641e"
 
 # Art 1: the module document owns the type Document (AS2 Document, base kind of fs-kernel-types MV-2).
 [[module]]

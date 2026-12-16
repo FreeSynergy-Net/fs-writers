@@ -152,3 +152,5 @@ anchor = { month = "2026-12", zone = "Europe/Berlin" }
 source = 1
 form = "rows@^1.0.0"
 type = "Document"
+full = true
+fields = ["name", "media-type", "updated"]

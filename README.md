@@ -10,4 +10,4 @@ Dual licensed `MIT OR Apache-2.0`. Written with the help of an AI assistant (Cla
 
 ## State
 
-Slice D0: descriptions and sample data only; not run against the host yet, not released (no tag). Open items: `CHECKLIST.md`.
+Working version 0.0.1: descriptions and sample data only, only lightly tested, may change. With fs-starter 0.9.0 and sample data the list opens; the editor does not show its document yet (the editor block cannot draw the AI mark). Open items: `CHECKLIST.md`.
