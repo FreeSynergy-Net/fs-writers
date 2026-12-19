@@ -27,7 +27,7 @@ release = "447208527e91b3c8ea40dc819c19bc9063253667"
 [[module]]
 name = "document"
 kind = "standard"
-version = "0.0.2"
+version = "0.0.1"
 
 # The author is "me": the module person.
 [[module]]
