@@ -5,7 +5,7 @@ schema = 2
 
 [program]
 name = "writers"
-version = "0.0.1"
+version = "0.0.2"
 skeleton = "0.1.0"
 capability = "document"
 categories = ["Office", "TextEditor"]
@@ -21,13 +21,13 @@ id = "0xa5fe9ef738853b44"
 provides = []
 
 [ci]
-release = "d987828f2cc4b0f264047ca77f720850b581641e"
+release = "447208527e91b3c8ea40dc819c19bc9063253667"
 
 # Art 1: the module document owns the type Document (AS2 Document, base kind of fs-kernel-types MV-2).
 [[module]]
 name = "document"
 kind = "standard"
-version = "0.0.1"
+version = "0.0.2"
 
 # The author is "me": the module person.
 [[module]]

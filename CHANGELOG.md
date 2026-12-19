@@ -2,6 +2,12 @@
 
 Version = tag.
 
+## 0.0.2
+
+Working version, not tried, may change.
+
+- The release caller pins the tool at 44720852 (its release run knows the capability `document`; the run of 0.0.1 failed on it, so 0.0.1 was never published). Written with the help of Claude Sonnet 5.5 (Anthropic).
+
 ## 0.0.1
 
 Working version, only lightly tested, may change.
