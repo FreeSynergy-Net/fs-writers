@@ -35,3 +35,7 @@
 - [ ] 21.12. Writers editor locked, no tag · the windows check job and the honest state text landed, but the editor stays locked and there is no tag
 - [ ] 21.12. Writers form headers still say not run with the starter · the header comments of both forms must be updated at the next commit
 - [ ] 21.12. Writers program has no module behind it · The writers program repo exists but is empty; it waits for the document module and the first list, open and save slice
+- [ ] 21.12. Creator template design (writers family, CR-2…CR-12) · CR-2 toolbar place, CR-3 toolbar view, CR-4 template data, CR-5 copy and paste in the host, CR-6 open by id, CR-11 viewport; the first fill of fs-writers needs fs-module-text, now without 0.6.0.
+- [ ] 21.12. Wiki content prepared for websites · Wiki content is made presentable for websites, with free pictures that carry licence and source; the export is delivered by the maintainer.
+- [ ] 21.12. Writers code editor AI mark · The code editor draws no AI mark.
+- [ ] 21.12. Writers tag gates T2 to T4 · T2 editor opens (the AI mark in the code editor waits for a starter release), T3 document in channel met, T4 worded column headers via the forms host; then run both forms again and get the tag row.
