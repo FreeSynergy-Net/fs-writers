@@ -15,3 +15,23 @@
 - [x] 2026-12-16 Windows: the release caller builds the x86_64 MSI (windows-targets "x86_64", as fs-data); the package is a data package without binary, and the smoke test of the release run is the first proof. The release run of the tag is still to be read.
 - [ ] D-F2 editor is locked by the host (`mark-not-drawn`, block `code-editor`): the block cannot draw the AI mark, so no entry is shown. Needs the mark in the block (fs-components)
 - [ ] D-F1 column headers show raw field names (`name`, `media-type`, `updated`, `state`): texts in the description are not looked up for columns (host)
+- [ ] 21.12. Check writer forms against block catalog · Check the two writer forms against the real block catalog and run the starter with sample data
+- [ ] 21.12. Choose the editor per document as a view · Each document can be edited in source, block, rich-text or later writer-page view; conversion works per document or per block (block to HTML or Markdown); one document may have several outputs at once
+- [ ] 21.12. Contract and CI blocks in writers manifest · Add the contract and CI blocks once the document module has its contract id and the CI pin is chosen
+- [ ] 21.12. Document-file adapters · ODT read and write; DOCX and old DOC read only
+- [ ] 21.12. Editor window does not open · the document editor of the writers module does not open in the served build
+- [ ] 21.12. First fill: writers text · Fill the creator with the code-editor block and single-record form, contract text, type Document; open gaps: no text module yet, no formatted editing, no tool bar yet, copy and paste only inside the text field, open-by-id scope unproven, fs-lib-document untagged (CR-7, depends on 0.6.0)
+- [ ] 21.12. First writers release 0.0.1 · a user can write and format a document, save it, find it in a list and export Markdown; person mentions show as chips once the person's name lookup lands
+- [ ] 21.12. HTML export of writers and wiki · The HTML export of the writers program and the wiki is the first condition before the second server is rebuilt; user-made HTML and JavaScript pass through unchanged
+- [ ] 21.12. List shows raw field names · With starter 0.9.0 the list opens, but column headers show raw field names
+- [ ] 21.12. Presentation mode and transitions · No ready-made crate; we build it
+- [ ] 21.12. Print layout and spell check · No ready-made print layout; spell check candidate spellbook
+- [ ] 21.12. Rename the texts program to fs-writers and its module to fs-module-text · The program that replaces fs-texts is named fs-writers (decided 07.12.2026); the module keeps the name fs-module-text and the library stays singular (fs-lib-document)
+- [ ] 21.12. Rich text surface with a form view · Formatted writing instead of Markdown source needs a form view over the text record
+- [ ] 21.12. Searchable where-is-what documentation for every module · Module documentation says what exists where and what it is for, lives in the writers repository, is searchable, and is corrected when wrong or incomplete
+- [ ] 21.12. Standards module owned by the writers program · It collects, evaluates, publishes and submits standards (new standards module, idea of 18.11)
+- [ ] 21.12. Tag fs-writers after starter 0.9.0 and the document module are in the channel · Tag waits for both and for the document module in the package channel
+- [ ] 21.12. Writer program (text and ODF) · First slice done; the code-documentation program and text modules are marked as unverified (started)
+- [ ] 21.12. Writers editor locked, no tag · the windows check job and the honest state text landed, but the editor stays locked and there is no tag
+- [ ] 21.12. Writers form headers still say not run with the starter · the header comments of both forms must be updated at the next commit
+- [ ] 21.12. Writers program has no module behind it · The writers program repo exists but is empty; it waits for the document module and the first list, open and save slice
