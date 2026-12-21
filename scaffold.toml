@@ -10,7 +10,7 @@ skeleton = "0.1.0"
 capability = "document"
 categories = ["Office", "TextEditor"]
 summary = { en = "Write documents", de = "Dokumente schreiben" }
-description = { en = "A list of your documents; the editor does not open yet (working version).", de = "Eine Liste deiner Dokumente; der Editor öffnet noch nicht (Arbeitsversion)." }
+description = { en = "A list of your documents. A second page is meant to edit one document as CommonMark text, but the editor does not show its document yet. So far it opens its list only with sample data.", de = "Eine Liste deiner Dokumente. Eine zweite Seite soll ein einzelnes Dokument als CommonMark-Text bearbeiten, aber der Editor zeigt sein Dokument noch nicht an. Bisher öffnet sich die Liste nur mit Beispieldaten." }
 
 # The own contract of the program: it has no own types, so it provides none of the fs-interfaces contracts (the catalog of fs-tool-release d8d00da2 knows only dependency.evaluate, dependency.cycle-check, people.persons).
 # The module document says in its catalog/commands.json (fs-module-document 001c227): contract "document", contract_version "0.1.0", form_source_level 1, commands document.list/get/create/edit; that is the contract the FORMS of this repo ask for (`requires` of forms/*.toml), not this block.
