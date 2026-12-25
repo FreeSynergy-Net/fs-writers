@@ -1,0 +1,3 @@
+# Wörter des Programms Writers (Unicode MessageFormat 2), ein Eintrag je Schlüssel aus program.toml und forms/. Quelle der Wahrheit; `fs-release pack-texts` packt sie.
+# Symbolnamen (freedesktop): accessories-text-editor (das Programm). Keine Symboldateien hier.
+writers-title = FreeSynergy Schreiber

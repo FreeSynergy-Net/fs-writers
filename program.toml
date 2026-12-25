@@ -1,0 +1,24 @@
+format = "fs-program/1"
+
+[program]
+name = "writers"
+version = "0.0.1"
+title = "writers-title"
+icon = "accessories-text-editor"
+
+[[module]]
+name = "document"
+requires = ">=0.0.1, <0.1.0"
+
+[[module]]
+name = "person"
+requires = ">=0.7.0, <0.8.0"
+
+[[frontend]]
+name = "documents-list"
+description = "forms/D-F1-list.toml"
+start = true
+
+[[frontend]]
+name = "documents-edit"
+description = "forms/D-F2-document.toml"
