@@ -12,12 +12,12 @@ style = "default"
 
 [[requires]]
 elem = "requires:1"
-contract = "document@>=0.0.1, <0.1.0"
+contract = "document@>=0.1.0, <0.2.0"
 
 [[source]]
 elem = "source:1"
 n = 1
-contract = "document@>=0.0.1, <0.1.0"
+contract = "document@>=0.1.0, <0.2.0"
 type = "Document"
 scope = "all"
 

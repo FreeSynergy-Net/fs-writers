@@ -47,3 +47,6 @@
 - [ ] Open a block's text for reading and editing (a form of the text object once its kind exists; the text family names it, the placeholder is `Text`).
 - [ ] Row-open and scope cards H1/H2 of the older lines now name the blocks list.
 - [ ] The program lands in the same window as the module (A1): `program.toml` keeps the contract range `document@>=0.0.1, <0.1.0`; raise it to the module's new version when it is tagged.
+- [x] The contract range of the forms is the CONTRACT version of the module sheet (`document@>=0.1.0, <0.2.0`; the old range spoke of the module version 0.0.1 and left 0.1.0 outside). `program.toml` keeps the MODULE version range.
+- [ ] The scope of source 1 in D-F2 names `urn:fs-sample:single-record@1.3.0:1`, the catalog has single-record 1.2.0: confirm with a starter run which urn the host resolves, then fix.
+- [ ] The rows form of Block labels a row with its `type` (the word `paragraph`, `heading`) until the text kind exists: a text preview column is a card at the text owner.

@@ -12,12 +12,12 @@ style = "default"
 
 [[requires]]
 elem = "requires:1"
-contract = "document@>=0.0.1, <0.1.0"
+contract = "document@>=0.1.0, <0.2.0"
 
 [[source]]
 elem = "source:1"
 n = 1
-contract = "document@>=0.0.1, <0.1.0"
+contract = "document@>=0.1.0, <0.2.0"
 type = "Document"
 scope = "urn:fs-sample:single-record@1.3.0:1"
 
@@ -25,7 +25,7 @@ scope = "urn:fs-sample:single-record@1.3.0:1"
 [[source]]
 elem = "source:2"
 n = 2
-contract = "document@>=0.0.1, <0.1.0"
+contract = "document@>=0.1.0, <0.2.0"
 type = "Block"
 scope = "blocks"
 
