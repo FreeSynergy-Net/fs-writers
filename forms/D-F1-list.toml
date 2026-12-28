@@ -153,4 +153,4 @@ source = 1
 form = "rows@^1.0.0"
 type = "Document"
 full = true
-fields = ["name", "media-type", "updated"]
+fields = ["name", "updated"]
