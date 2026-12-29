@@ -1,7 +1,7 @@
-# forms description of the frontend "documents-list": all documents of the module document as a list; "New" creates one, a row opens the editor (D-F2).
-# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. Written 14.12.2026 (AI help: Claude Sonnet 5.5), modelled on fs-calendars/forms and fs-tasks/forms/list.toml.
-# Commands are the keys the module document serves (catalog/commands.json of fs-module-document 001c227): document.create, document.get; no delete or trash exists there yet (open in that repo), so none is bound here.
-# Checked 15.12.2026 against the block contract of fs-components 1aae9bea (contract 0.18.0): block `grid` takes the form rows@^1.0.0 and the command slots `activate` and `menu`; `empty-state` and `partial-notice` exist. Not run with the starter yet: card in CHECKLIST.md. Host cards H1 (command with input) and H2 (row opens detail) decide how much works at first.
+# forms description of the frontend "documents-list": your documents as a list and ONE document opened in a detail page (list-detail).
+# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. New shape 30.12.2026 (AI help: Claude Sonnet 5.5), in the pattern of fs-tasks/forms/T1-task-list.toml.
+# Words are the words of the sheet of fs-module-document (kind `documents`, object Writing): documents.list, documents.get, documents.create, documents.update (needs the revision the person saw), documents.delete.
+# NOT yet (cards in CHECKLIST.md): the search field above the list, the formatted read view (block `text-view` with a reader of the format family), opening the editor from the detail (the editor is the frontend documents-edit).
 schema = 4
 kind = "frontend"
 id = "documents-list"
@@ -12,14 +12,23 @@ style = "default"
 
 [[requires]]
 elem = "requires:1"
-contract = "document@>=0.0.1, <0.1.0"
+contract = "document@>=0.1.0, <0.2.0"
 
+# Source 1: the documents (one row per document: name, updated).
 [[source]]
 elem = "source:1"
 n = 1
-contract = "document@>=0.0.1, <0.1.0"
-type = "Document"
-scope = "all"
+contract = "document@>=0.1.0, <0.2.0"
+type = "Writing"
+scope = "rows"
+
+# Source 2: one document (every field), the id comes from the selected row of source 1.
+[[source]]
+elem = "source:2"
+n = 2
+contract = "document@>=0.1.0, <0.2.0"
+type = "Writing"
+scope = "single-record"
 
 [[menu]]
 elem = "menu:0"
@@ -35,65 +44,68 @@ elem = "menu:1.0"
 kind = "command"
 label = "menu-new"
 source = 1
-command = "document.create"
+command = "documents.create"
 key = "ctrl+n"
+
+[[menu.entries]]
+elem = "menu:1.1"
+kind = "command"
+label = "menu-delete"
+source = 2
+command = "documents.delete"
+key = "delete"
 
 [[menu]]
 elem = "menu:9"
 kind = "standard-help"
 
 [[page]]
-elem = "page:list"
-page = "list"
+elem = "page:documents"
+page = "documents"
 frame = "workbench"
 navigation = "list-detail"
 
 [[page.place]]
-elem = "block:list/main"
-at = "main"
+elem = "block:documents/list"
+at = "side"
 block = "grid"
 source = 1
 
 [[page.place]]
-elem = "block:list/empty"
+elem = "block:documents/main"
+at = "main"
+block = "detail-page"
+source = 2
+
+[[page.place]]
+elem = "block:documents/empty"
 at = "empty"
 block = "empty-state"
 title = "documents-empty-title"
 text = "documents-empty-text"
 
 [[page.place]]
-elem = "block:list/partial"
+elem = "block:documents/partial"
 at = "partial"
 block = "partial-notice"
 
+# An empty list offers its first step (the command of the module; the host asks what the command needs: a name).
 [[action]]
-elem = "action:activate-open"
-at = "block:list/main"
+elem = "action:create"
+at = "block:documents/empty"
 trigger = "activate"
 source = 1
-command = "document.get"
+command = "documents.create"
 
 [[view]]
-elem = "view:list"
+elem = "view:documents"
 view = "list"
 
 [[view.order]]
-elem = "view-order:list/1"
+elem = "view-order:documents/1"
 by = "field"
 name = "updated"
 descending = true
-
-[[message]]
-elem = "message:documents-list-title/de"
-key = "documents-list-title"
-lang = "de"
-text = "FreeSynergy Dokumente: Liste"
-
-[[message]]
-elem = "message:documents-list-title/en"
-key = "documents-list-title"
-lang = "en"
-text = "FreeSynergy Documents: list"
 
 [[message]]
 elem = "message:menu-document/de"
@@ -120,6 +132,30 @@ lang = "en"
 text = "New"
 
 [[message]]
+elem = "message:menu-delete/de"
+key = "menu-delete"
+lang = "de"
+text = "Löschen"
+
+[[message]]
+elem = "message:menu-delete/en"
+key = "menu-delete"
+lang = "en"
+text = "Delete"
+
+[[message]]
+elem = "message:documents-list-title/de"
+key = "documents-list-title"
+lang = "de"
+text = "FreeSynergy Dokumente: Liste"
+
+[[message]]
+elem = "message:documents-list-title/en"
+key = "documents-list-title"
+lang = "en"
+text = "FreeSynergy Documents: list"
+
+[[message]]
 elem = "message:documents-empty-title/de"
 key = "documents-empty-title"
 lang = "de"
@@ -143,14 +179,7 @@ key = "documents-empty-text"
 lang = "en"
 text = "Create one with Document, New."
 
-# Sample data for pictures and development (--sample-data): generic, never real entries, the same on every run.
+# Sample data for pictures and development (--sample-data): the fixed set `document.sample` of the module, never real entries, the same on every run.
 [sample]
 seed = 31
 anchor = { month = "2026-12", zone = "Europe/Berlin" }
-
-[[sample.set]]
-source = 1
-form = "rows@^1.0.0"
-type = "Document"
-full = true
-fields = ["name", "media-type", "updated"]

@@ -23,11 +23,11 @@ provides = []
 [ci]
 release = "447208527e91b3c8ea40dc819c19bc9063253667"
 
-# Art 1: the module document owns the type Document (AS2 Document, base kind of fs-kernel-types MV-2).
+# The module document is a sheet module (kind `documents`, record `Writing`); the forms ask its contract `document` 0.1.x. The module version that carries the sheet is 0.1.0 (its tag is pending: card in CHECKLIST.md).
 [[module]]
 name = "document"
 kind = "standard"
-version = "0.0.1"
+version = "0.1.0"
 
 # The author is "me": the module person.
 [[module]]
@@ -36,7 +36,7 @@ kind = "standard"
 version = "0.1.0"
 
 [[type]]
-name = "Document"
+name = "Writing"
 module = "document"
 
 [[frontend]]

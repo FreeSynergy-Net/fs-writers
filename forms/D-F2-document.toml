@@ -1,7 +1,7 @@
-# forms description of the frontend "documents-edit": ONE document in the editor (block code-editor, form single-record@1.1.0: name, content, media-type, edit).
-# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. Written 14.12.2026 (AI help: Claude Sonnet 5.5), modelled on fs-kernel-forms forms/wiki/W-F3.
-# media-type is text/markdown (CommonMark) in the first slice (the module field `media-type` says it; the place sets nothing). The command is document.edit (writes `content`; needs the revision the record was read at, the host carries it).
-# Checked 15.12.2026 against the block contract of fs-components 1aae9bea (contract 0.18.0): block `code-editor` takes the form single-record@^1.1.0 and declares NO command slot (accepts = []), so Save is a page trigger (`submit`, no `at`) as the layout check of fs-kernel-forms 0a5eb44 requires; the earlier `save` is no trigger word. Not run with the starter yet: card in CHECKLIST.md.
+# forms description of the frontend "documents-edit": ONE document edited: the name (block form-field) and the text (block code-editor, language plain), saved with the revision the person saw.
+# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. New shape 30.12.2026 (AI help: Claude Sonnet 5.5).
+# Save = documents.update with the revision of the record as it was opened (`expect`): a changed record is refused by the module and nothing is written; the page shows the text `documents-conflict`.
+# NOT yet (cards in CHECKLIST.md): the block `code-editor` is built but not released (it needs a head of fs-core-component); the editor does not offer formatting, a CommonMark preview or a wrap setting.
 schema = 4
 kind = "frontend"
 id = "documents-edit"
@@ -12,18 +12,31 @@ style = "default"
 
 [[requires]]
 elem = "requires:1"
-contract = "document@>=0.0.1, <0.1.0"
+contract = "document@>=0.1.0, <0.2.0"
 
 [[source]]
 elem = "source:1"
 n = 1
-contract = "document@>=0.0.1, <0.1.0"
-type = "Document"
-scope = "urn:fs-sample:single-record@1.3.0:1"
+contract = "document@>=0.1.0, <0.2.0"
+type = "Writing"
+scope = "single-record"
 
 [[menu]]
 elem = "menu:0"
 kind = "standard-program"
+
+[[menu]]
+elem = "menu:1"
+kind = "menu"
+label = "menu-document"
+
+[[menu.entries]]
+elem = "menu:1.0"
+kind = "command"
+label = "menu-save"
+source = 1
+command = "documents.update"
+key = "ctrl+s"
 
 [[menu]]
 elem = "menu:9"
@@ -36,10 +49,18 @@ frame = "workbench"
 navigation = "single"
 
 [[page.place]]
+elem = "block:edit/name"
+at = "head"
+block = "form-field"
+source = 1
+set = { field = "name" }
+
+[[page.place]]
 elem = "block:edit/main"
 at = "main"
 block = "code-editor"
 source = 1
+set = { field = "content", language = "plain", line-numbers = false }
 
 [[page.place]]
 elem = "block:edit/empty"
@@ -50,25 +71,74 @@ text = "documents-edit-empty-text"
 
 [[action]]
 elem = "action:save"
+at = "block:edit/main"
 trigger = "submit"
 source = 1
-command = "document.edit"
+command = "documents.update"
 
 [[view]]
 elem = "view:edit"
 view = "edit"
 
 [[message]]
+elem = "message:menu-document/de"
+key = "menu-document"
+lang = "de"
+text = "Dokument"
+
+[[message]]
+elem = "message:menu-document/en"
+key = "menu-document"
+lang = "en"
+text = "Document"
+
+[[message]]
+elem = "message:menu-new/de"
+key = "menu-new"
+lang = "de"
+text = "Neu"
+
+[[message]]
+elem = "message:menu-new/en"
+key = "menu-new"
+lang = "en"
+text = "New"
+
+[[message]]
+elem = "message:menu-delete/de"
+key = "menu-delete"
+lang = "de"
+text = "Löschen"
+
+[[message]]
+elem = "message:menu-delete/en"
+key = "menu-delete"
+lang = "en"
+text = "Delete"
+
+[[message]]
 elem = "message:documents-edit-title/de"
 key = "documents-edit-title"
 lang = "de"
-text = "FreeSynergy Dokumente: ein Dokument"
+text = "FreeSynergy Dokumente: bearbeiten"
 
 [[message]]
 elem = "message:documents-edit-title/en"
 key = "documents-edit-title"
 lang = "en"
-text = "FreeSynergy Documents: one document"
+text = "FreeSynergy Documents: edit"
+
+[[message]]
+elem = "message:menu-save/de"
+key = "menu-save"
+lang = "de"
+text = "Speichern"
+
+[[message]]
+elem = "message:menu-save/en"
+key = "menu-save"
+lang = "en"
+text = "Save"
 
 [[message]]
 elem = "message:documents-edit-empty-title/de"
@@ -94,12 +164,18 @@ key = "documents-edit-empty-text"
 lang = "en"
 text = "Choose a document in the list."
 
+[[message]]
+elem = "message:documents-conflict/de"
+key = "documents-conflict"
+lang = "de"
+text = "Das Dokument hat sich geändert, seit du es geöffnet hast. Öffne es neu; dein Text wurde nicht gespeichert."
+
+[[message]]
+elem = "message:documents-conflict/en"
+key = "documents-conflict"
+lang = "en"
+text = "The document changed since you opened it. Open it again; your text was not saved."
+
 [sample]
 seed = 31
 anchor = { month = "2026-12", zone = "Europe/Berlin" }
-
-[[sample.set]]
-source = 1
-form = "single-record@^1.1.0"
-type = "Document"
-full = true
