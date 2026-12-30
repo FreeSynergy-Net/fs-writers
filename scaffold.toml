@@ -21,7 +21,7 @@ id = "0xa5fe9ef738853b44"
 provides = []
 
 [ci]
-release = "447208527e91b3c8ea40dc819c19bc9063253667"
+release = "d836f13df2f59fcc6918eb3b6fe248d1cc9d2736"
 
 # The module document is a sheet module (kind `documents`, record `Writing`); the forms ask its contract `document` 0.1.x. The module version that carries the sheet is 0.1.0 (its tag is pending: card in CHECKLIST.md).
 [[module]]
