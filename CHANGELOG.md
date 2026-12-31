@@ -6,6 +6,8 @@ Version = tag.
 
 Working version, not tried, may change.
 
+- `program.toml` moves to the format `fsp/1` (header `format = "fsp/1"`, `role = "program"`, as fs-contacts); the release caller moves to the accepted tool rev f40a552b; the comments name fs-core-compositor-component for the code editor (AI-written, Claude Sonnet 5.5).
+
 - The release caller pins the tool at 44720852 (its release run knows the capability `document`; the run of 0.0.1 failed on it, so 0.0.1 was never published). Written with the help of Claude Sonnet 5.5 (Anthropic).
 
 ## 0.0.1
