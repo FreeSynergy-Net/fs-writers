@@ -1,7 +1,7 @@
 # forms description of the frontend "documents-edit": ONE document edited: the name (block form-field) and the text (block code-editor, language plain), saved with the revision the person saw.
 # IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. New shape 30.12.2026 (AI help: Claude Sonnet 5.5).
 # Save = documents.update with the revision of the record as it was opened (`expect`): a changed record is refused by the module and nothing is written; the page shows the text `documents-conflict`.
-# NOT yet (cards in CHECKLIST.md): the block `code-editor` is built but not released (it needs a head of fs-core-component); the editor does not offer formatting, a CommonMark preview or a wrap setting.
+# NOT yet (cards in CHECKLIST.md): the block `code-editor` is built but not released (it lives in fs-core-compositor-component (repo fs-compositor) and needs a released head there); the editor does not offer formatting, a CommonMark preview or a wrap setting.
 schema = 4
 kind = "frontend"
 id = "documents-edit"
