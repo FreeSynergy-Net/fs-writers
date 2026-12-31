@@ -2,11 +2,9 @@
 # IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. New shape 30.12.2026 (AI help: Claude Sonnet 5.5).
 # Save = documents.update with the revision of the record as it was opened (`expect`): a changed record is refused by the module and nothing is written; the page shows the text `documents-conflict`.
 # NOT yet (cards in CHECKLIST.md): the block `code-editor` is built but not released (it lives in fs-core-compositor-component (repo fs-core-compositor) and needs a released head there); the editor does not offer formatting, a CommonMark preview or a wrap setting.
-schema = 4
-kind = "frontend"
-id = "documents-edit"
+format = "fsf/1"
+name = "documents-edit"
 extends = "net.freesynergy.Writers"
-exec = "fs-forms-run"
 title = "documents-edit-title"
 style = "default"
 

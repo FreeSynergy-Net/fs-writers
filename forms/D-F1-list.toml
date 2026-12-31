@@ -2,11 +2,9 @@
 # IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. New shape 30.12.2026 (AI help: Claude Sonnet 5.5), in the pattern of fs-tasks/forms/T1-task-list.toml.
 # Words are the words of the sheet of fs-module-document (kind `documents`, object Writing): documents.list, documents.get, documents.create, documents.update (needs the revision the person saw), documents.delete.
 # NOT yet (cards in CHECKLIST.md): the search field above the list, the formatted read view (block `text-view` with a reader of the format family), opening the editor from the detail (the editor is the frontend documents-edit).
-schema = 4
-kind = "frontend"
-id = "documents-list"
+format = "fsf/1"
+name = "documents-list"
 extends = "net.freesynergy.Writers"
-exec = "fs-forms-run"
 title = "documents-list-title"
 style = "default"
 
